@@ -1,0 +1,13 @@
+<Application x:Class="FileCaddie.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ShutdownMode="OnExplicitShutdown"
+             ThemeMode="System">
+  <Application.Resources>
+    <BooleanToVisibilityConverter x:Key="VisibleWhenTrue" />
+    <!-- The accent button style shows the underscore of an access key instead of using it. -->
+    <DataTemplate x:Key="AccessKeyText">
+      <AccessText Text="{Binding}" />
+    </DataTemplate>
+  </Application.Resources>
+</Application>

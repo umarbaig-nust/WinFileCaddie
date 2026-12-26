@@ -1,0 +1,411 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppName" xml:space="preserve">
+    <value>FileCaddie</value>
+  </data>
+  <data name="Baskets" xml:space="preserve">
+    <value>Baskets</value>
+  </data>
+  <data name="BasketsLabel" xml:space="preserve">
+    <value>_Baskets</value>
+  </data>
+  <data name="NewBasket" xml:space="preserve">
+    <value>_New…</value>
+  </data>
+  <data name="RenameBasket" xml:space="preserve">
+    <value>_Rename…</value>
+  </data>
+  <data name="DeleteBasket" xml:space="preserve">
+    <value>_Delete…</value>
+  </data>
+  <data name="NewBasketTitle" xml:space="preserve">
+    <value>New basket</value>
+  </data>
+  <data name="RenameBasketTitle" xml:space="preserve">
+    <value>Rename basket</value>
+  </data>
+  <data name="BasketName" xml:space="preserve">
+    <value>Basket _name</value>
+  </data>
+  <data name="BasketNameTaken" xml:space="preserve">
+    <value>There already is a basket with this name.</value>
+  </data>
+  <data name="DefaultBasketName" xml:space="preserve">
+    <value>My basket</value>
+  </data>
+  <data name="BasketItemCount" xml:space="preserve">
+    <value>{0}, items: {1}</value>
+  </data>
+  <data name="DeleteBasketQuestion" xml:space="preserve">
+    <value>Delete the basket “{0}”?
+
+Only the list is deleted. Your files stay where they are.</value>
+  </data>
+  <data name="SendToMenu" xml:space="preserve">
+    <value>Show in the Explorer “_Send to” menu</value>
+  </data>
+  <data name="SendToFailed" xml:space="preserve">
+    <value>The “Send to” shortcut could not be changed: {0}</value>
+  </data>
+  <data name="Items" xml:space="preserve">
+    <value>Items in the basket</value>
+  </data>
+  <data name="AddFiles" xml:space="preserve">
+    <value>Add _files…</value>
+  </data>
+  <data name="AddFolders" xml:space="preserve">
+    <value>Add f_olders…</value>
+  </data>
+  <data name="RemoveItems" xml:space="preserve">
+    <value>Remo_ve from basket</value>
+  </data>
+  <data name="CheckAgain" xml:space="preserve">
+    <value>Chec_k again</value>
+  </data>
+  <data name="CopyTo" xml:space="preserve">
+    <value>_Copy to…</value>
+  </data>
+  <data name="MoveTo" xml:space="preserve">
+    <value>_Move to…</value>
+  </data>
+  <data name="ColumnName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="ColumnFolder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="ColumnSize" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="ColumnStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="SizeFolder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="StateChecking" xml:space="preserve">
+    <value>Checking…</value>
+  </data>
+  <data name="StateUnchanged" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="StateChanged" xml:space="preserve">
+    <value>Changed since added</value>
+  </data>
+  <data name="StateMissing" xml:space="preserve">
+    <value>Missing</value>
+  </data>
+  <data name="EmptyBasketTitle" xml:space="preserve">
+    <value>Drop files and folders here</value>
+  </data>
+  <data name="EmptyBasketText" xml:space="preserve">
+    <value>Collect them from as many folders as you like, then copy or move them all in one step.</value>
+  </data>
+  <data name="AddedStatus" xml:space="preserve">
+    <value>Added: {0}.</value>
+  </data>
+  <data name="AlreadyInBasketStatus" xml:space="preserve">
+    <value>Already in the basket: {0}.</value>
+  </data>
+  <data name="NotFoundStatus" xml:space="preserve">
+    <value>Not found: {0}.</value>
+  </data>
+  <data name="ItemsSummary" xml:space="preserve">
+    <value>Items: {0}. Missing: {1}. Changed: {2}.</value>
+  </data>
+  <data name="AddedToBasketNotice" xml:space="preserve">
+    <value>{0} – {1}</value>
+  </data>
+  <data name="TrayOpen" xml:space="preserve">
+    <value>Open FileCaddie</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Exit</value>
+  </data>
+  <data name="TrayStillRunning" xml:space="preserve">
+    <value>FileCaddie keeps running here, ready for “Send to”. Right-click the icon to exit.</value>
+  </data>
+  <data name="ExitDuringTransfer" xml:space="preserve">
+    <value>Files are still being transferred. Stop and exit?
+
+Files that are already done stay done. The others stay where they are.</value>
+  </data>
+  <data name="InterruptedNotice" xml:space="preserve">
+    <value>FileCaddie was closed during a transfer that started on {0}.
+
+Finished files: {1}
+Unfinished files: {2}
+
+Unfinished files are still in their original folders.</value>
+  </data>
+  <data name="DatabaseTooNew" xml:space="preserve">
+    <value>Your baskets were saved by a newer version of FileCaddie. Please install the latest version.</value>
+  </data>
+  <data name="DatabaseFailed" xml:space="preserve">
+    <value>Your baskets could not be opened.
+
+{0}
+
+{1}</value>
+  </data>
+  <data name="NotResponding" xml:space="preserve">
+    <value>FileCaddie is already running but does not respond. Close it and try again.</value>
+  </data>
+  <data name="UnexpectedError" xml:space="preserve">
+    <value>Something went wrong: {0}</value>
+  </data>
+  <data name="Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="ChooseFiles" xml:space="preserve">
+    <value>Choose files to add</value>
+  </data>
+  <data name="ChooseFolders" xml:space="preserve">
+    <value>Choose folders to add</value>
+  </data>
+  <data name="ChooseCopyDestination" xml:space="preserve">
+    <value>Choose where to copy the files</value>
+  </data>
+  <data name="ChooseMoveDestination" xml:space="preserve">
+    <value>Choose where to move the files</value>
+  </data>
+  <data name="CopyTitle" xml:space="preserve">
+    <value>Copy basket</value>
+  </data>
+  <data name="MoveTitle" xml:space="preserve">
+    <value>Move basket</value>
+  </data>
+  <data name="Preparing" xml:space="preserve">
+    <value>Looking at your files…</value>
+  </data>
+  <data name="CopyHeading" xml:space="preserve">
+    <value>Copy to {0}</value>
+  </data>
+  <data name="MoveHeading" xml:space="preserve">
+    <value>Move to {0}</value>
+  </data>
+  <data name="PreviewSummary" xml:space="preserve">
+    <value>Files: {0} ({1})</value>
+  </data>
+  <data name="LowSpace" xml:space="preserve">
+    <value>This may not fit: {0} are needed and {1} are free.</value>
+  </data>
+  <data name="ConflictsLabel" xml:space="preserve">
+    <value>These names are already taken. Choose what to do with each file.</value>
+  </data>
+  <data name="ConflictsList" xml:space="preserve">
+    <value>Name conflicts</value>
+  </data>
+  <data name="ForAll" xml:space="preserve">
+    <value>For _all files</value>
+  </data>
+  <data name="ColumnConflict" xml:space="preserve">
+    <value>Conflict</value>
+  </data>
+  <data name="ColumnChoice" xml:space="preserve">
+    <value>What to do</value>
+  </data>
+  <data name="ConflictExistingFile" xml:space="preserve">
+    <value>A file with this name is already there</value>
+  </data>
+  <data name="ConflictExistingFolder" xml:space="preserve">
+    <value>A folder with this name is already there</value>
+  </data>
+  <data name="ConflictDuplicateName" xml:space="preserve">
+    <value>Another file in this transfer has the same name</value>
+  </data>
+  <data name="ConflictSameFile" xml:space="preserve">
+    <value>The file is already in this folder</value>
+  </data>
+  <data name="ChoiceSkip" xml:space="preserve">
+    <value>Skip</value>
+  </data>
+  <data name="ChoiceRename" xml:space="preserve">
+    <value>Keep both (rename)</value>
+  </data>
+  <data name="ChoiceReplace" xml:space="preserve">
+    <value>Replace</value>
+  </data>
+  <data name="ProblemsLabel" xml:space="preserve">
+    <value>These items will be left out:</value>
+  </data>
+  <data name="ProblemsList" xml:space="preserve">
+    <value>Items left out</value>
+  </data>
+  <data name="ColumnReason" xml:space="preserve">
+    <value>Reason</value>
+  </data>
+  <data name="StartCopy" xml:space="preserve">
+    <value>_Copy</value>
+  </data>
+  <data name="StartMove" xml:space="preserve">
+    <value>_Move</value>
+  </data>
+  <data name="Copying" xml:space="preserve">
+    <value>Copying…</value>
+  </data>
+  <data name="Moving" xml:space="preserve">
+    <value>Moving…</value>
+  </data>
+  <data name="Stopping" xml:space="preserve">
+    <value>Stopping…</value>
+  </data>
+  <data name="ProgressFiles" xml:space="preserve">
+    <value>{0} of {1} files, {2} of {3}</value>
+  </data>
+  <data name="ProgressLabel" xml:space="preserve">
+    <value>Progress</value>
+  </data>
+  <data name="DoneHeading" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="DoneWithProblemsHeading" xml:space="preserve">
+    <value>Done, but some files need your attention</value>
+  </data>
+  <data name="CancelledHeading" xml:space="preserve">
+    <value>Stopped</value>
+  </data>
+  <data name="ResultCopied" xml:space="preserve">
+    <value>Copied: {0}</value>
+  </data>
+  <data name="ResultMoved" xml:space="preserve">
+    <value>Moved: {0}</value>
+  </data>
+  <data name="ResultSkipped" xml:space="preserve">
+    <value>Skipped: {0}</value>
+  </data>
+  <data name="ResultFailed" xml:space="preserve">
+    <value>Failed: {0}</value>
+  </data>
+  <data name="ResultCancelled" xml:space="preserve">
+    <value>Not started: {0}</value>
+  </data>
+  <data name="ResultLogIncomplete" xml:space="preserve">
+    <value>The files were handled, but not all results could be saved in the history.</value>
+  </data>
+  <data name="ResultList" xml:space="preserve">
+    <value>Skipped and failed files</value>
+  </data>
+  <data name="StatusSkipped" xml:space="preserve">
+    <value>Skipped</value>
+  </data>
+  <data name="StatusFailed" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+  <data name="StatusCancelled" xml:space="preserve">
+    <value>Not started</value>
+  </data>
+  <data name="StatusOriginalKept" xml:space="preserve">
+    <value>Copied only</value>
+  </data>
+  <data name="ReasonChosenSkip" xml:space="preserve">
+    <value>You chose to skip it</value>
+  </data>
+  <data name="ReasonCancelled" xml:space="preserve">
+    <value>Stopped before it was done; the original is untouched</value>
+  </data>
+  <data name="ReasonSourceMissing" xml:space="preserve">
+    <value>The file could not be found</value>
+  </data>
+  <data name="ReasonAccessDenied" xml:space="preserve">
+    <value>No permission, or the file is read-only</value>
+  </data>
+  <data name="ReasonInUse" xml:space="preserve">
+    <value>Another program is using the file</value>
+  </data>
+  <data name="ReasonDiskFull" xml:space="preserve">
+    <value>The disk is full</value>
+  </data>
+  <data name="ReasonVerifyFailed" xml:space="preserve">
+    <value>The copy did not match the original, so it was deleted</value>
+  </data>
+  <data name="ReasonDestinationInsideSource" xml:space="preserve">
+    <value>The destination is inside this folder</value>
+  </data>
+  <data name="ReasonDestinationExists" xml:space="preserve">
+    <value>A file with this name is already there</value>
+  </data>
+  <data name="ReasonDestinationIsFile" xml:space="preserve">
+    <value>A file with the name of this folder is already there</value>
+  </data>
+  <data name="ReasonDestinationUnavailable" xml:space="preserve">
+    <value>The destination is not available</value>
+  </data>
+  <data name="ReasonAlreadyThere" xml:space="preserve">
+    <value>It is already in this folder</value>
+  </data>
+  <data name="ReasonLinkNotFollowed" xml:space="preserve">
+    <value>It is a link to another place; links are not followed</value>
+  </data>
+  <data name="ReasonIncludedInFolder" xml:space="preserve">
+    <value>Already included with its folder</value>
+  </data>
+  <data name="ReasonNameNotSupported" xml:space="preserve">
+    <value>This name is not supported</value>
+  </data>
+  <data name="ReasonPathTooLong" xml:space="preserve">
+    <value>The path is too long</value>
+  </data>
+  <data name="ReasonChangedSinceMove" xml:space="preserve">
+    <value>The file was changed after the move</value>
+  </data>
+  <data name="ReasonOriginalNotDeleted" xml:space="preserve">
+    <value>The copy is fine, but the original could not be deleted</value>
+  </data>
+  <data name="ReasonInterrupted" xml:space="preserve">
+    <value>FileCaddie was closed before it was done</value>
+  </data>
+  <data name="ReasonOther" xml:space="preserve">
+    <value>Unexpected error</value>
+  </data>
+  <data name="ZipTo" xml:space="preserve">
+    <value>_Zip…</value>
+  </data>
+  <data name="UndoMove" xml:space="preserve">
+    <value>_Undo last move</value>
+  </data>
+  <data name="ChooseZip" xml:space="preserve">
+    <value>Save the zip archive as</value>
+  </data>
+  <data name="ZipFilter" xml:space="preserve">
+    <value>Zip archive</value>
+  </data>
+  <data name="ZipTitle" xml:space="preserve">
+    <value>Zip basket</value>
+  </data>
+  <data name="Zipping" xml:space="preserve">
+    <value>Zipping…</value>
+  </data>
+  <data name="UndoTitle" xml:space="preserve">
+    <value>Undo last move</value>
+  </data>
+  <data name="Undoing" xml:space="preserve">
+    <value>Moving files back…</value>
+  </data>
+  <data name="UndoQuestion" xml:space="preserve">
+    <value>Move the files of the last move back to where they came from?
+
+Files that were changed since then, or whose old place is taken, stay where they are.</value>
+  </data>
+  <data name="ResultZipped" xml:space="preserve">
+    <value>Zipped: {0}</value>
+  </data>
+</root>

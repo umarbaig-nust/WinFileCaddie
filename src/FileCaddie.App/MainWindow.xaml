@@ -1,0 +1,148 @@
+<Window x:Class="FileCaddie.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:FileCaddie.App"
+        xmlns:r="clr-namespace:FileCaddie.App.Resources"
+        Title="{x:Static r:Strings.AppName}" Icon="/Resources/FileCaddie.ico"
+        Width="1040" Height="640" MinWidth="760" MinHeight="420" WindowStartupLocation="CenterScreen"
+        AllowDrop="True" DragOver="OnDragOver" Drop="OnDrop">
+  <Window.CommandBindings>
+    <CommandBinding Command="local:Commands.NewBasket" Executed="OnNewBasket" />
+    <CommandBinding Command="local:Commands.RenameBasket" Executed="OnRenameBasket" CanExecute="NeedsBasket" />
+    <CommandBinding Command="local:Commands.DeleteBasket" Executed="OnDeleteBasket" CanExecute="NeedsBasket" />
+    <CommandBinding Command="local:Commands.AddFiles" Executed="OnAddFiles" />
+    <CommandBinding Command="local:Commands.AddFolders" Executed="OnAddFolders" />
+    <CommandBinding Command="ApplicationCommands.Paste" Executed="OnPaste" CanExecute="NeedsFilesOnClipboard" />
+    <CommandBinding Command="local:Commands.RemoveItems" Executed="OnRemoveItems" CanExecute="NeedsSelectedItems" />
+    <CommandBinding Command="local:Commands.CheckAgain" Executed="OnCheckAgain" CanExecute="NeedsBasket" />
+    <CommandBinding Command="local:Commands.CopyTo" Executed="OnCopyTo" CanExecute="NeedsItems" />
+    <CommandBinding Command="local:Commands.MoveTo" Executed="OnMoveTo" CanExecute="NeedsItems" />
+    <CommandBinding Command="local:Commands.Zip" Executed="OnZip" CanExecute="NeedsItems" />
+    <CommandBinding Command="local:Commands.UndoMove" Executed="OnUndoMove" CanExecute="NeedsMoveToUndo" />
+  </Window.CommandBindings>
+
+  <Grid Margin="16">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="260" MinWidth="200" MaxWidth="480" />
+      <ColumnDefinition Width="16" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+
+    <DockPanel>
+      <Label DockPanel.Dock="Top" Content="{x:Static r:Strings.BasketsLabel}" Target="{Binding ElementName=BasketList}"
+             FontSize="18" FontWeight="SemiBold" Padding="0,4,0,10" />
+      <CheckBox x:Name="SendToBox" DockPanel.Dock="Bottom" Margin="0,12,0,0" Checked="OnSendToChanged" Unchecked="OnSendToChanged">
+        <AccessText Text="{x:Static r:Strings.SendToMenu}" TextWrapping="Wrap" />
+      </CheckBox>
+      <UniformGrid DockPanel.Dock="Bottom" Rows="1" Margin="-3,10,-3,0">
+        <Button Content="{x:Static r:Strings.NewBasket}" Command="local:Commands.NewBasket"
+                HorizontalAlignment="Stretch" Margin="3,0" Padding="4,6" />
+        <Button Content="{x:Static r:Strings.RenameBasket}" Command="local:Commands.RenameBasket"
+                HorizontalAlignment="Stretch" Margin="3,0" Padding="4,6" />
+        <Button Content="{x:Static r:Strings.DeleteBasket}" Command="local:Commands.DeleteBasket"
+                HorizontalAlignment="Stretch" Margin="3,0" Padding="4,6" />
+      </UniformGrid>
+      <ListBox x:Name="BasketList" ItemsSource="{Binding Baskets}" SelectedItem="{Binding SelectedBasket}"
+               ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+               AutomationProperties.Name="{x:Static r:Strings.Baskets}">
+        <ListBox.InputBindings>
+          <KeyBinding Key="Delete" Command="local:Commands.DeleteBasket" />
+        </ListBox.InputBindings>
+        <ListBox.ItemContainerStyle>
+          <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+            <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+          </Style>
+        </ListBox.ItemContainerStyle>
+        <ListBox.ItemTemplate>
+          <DataTemplate DataType="local:BasketViewModel">
+            <DockPanel>
+              <TextBlock DockPanel.Dock="Right" Text="{Binding ItemCount}" Margin="8,0,0,0" Opacity="0.75" />
+              <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}" />
+            </DockPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </DockPanel>
+
+    <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" Background="Transparent" Focusable="False" />
+
+    <DockPanel Grid.Column="2">
+      <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+        <Button Content="{x:Static r:Strings.AddFiles}" Command="local:Commands.AddFiles" Margin="0,0,8,0" />
+        <Button Content="{x:Static r:Strings.AddFolders}" Command="local:Commands.AddFolders" Margin="0,0,8,0" />
+        <Button Content="{x:Static r:Strings.RemoveItems}" Command="local:Commands.RemoveItems" Margin="0,0,8,0" />
+        <Button Content="{x:Static r:Strings.CheckAgain}" Command="local:Commands.CheckAgain" Margin="0,0,8,0" />
+        <Button Content="{x:Static r:Strings.UndoMove}" Command="local:Commands.UndoMove" />
+      </WrapPanel>
+
+      <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+          <Button Content="{x:Static r:Strings.ZipTo}" Command="local:Commands.Zip" MinWidth="80" Margin="8,0,0,0" />
+          <Button Content="{x:Static r:Strings.CopyTo}" Command="local:Commands.CopyTo" MinWidth="100" Margin="8,0,0,0" />
+          <Button Content="{x:Static r:Strings.MoveTo}" Command="local:Commands.MoveTo" MinWidth="100" Margin="8,0,0,0"
+                  Style="{DynamicResource AccentButtonStyle}" ContentTemplate="{StaticResource AccessKeyText}" />
+        </StackPanel>
+        <TextBlock x:Name="StatusText" Text="{Binding Status, NotifyOnTargetUpdated=True}" TargetUpdated="OnStatusUpdated"
+                   VerticalAlignment="Center" TextWrapping="Wrap" MaxHeight="54" TextTrimming="CharacterEllipsis"
+                   AutomationProperties.LiveSetting="Polite" />
+      </DockPanel>
+
+      <Grid>
+        <ListView x:Name="ItemList" ItemsSource="{Binding Items}" SelectionMode="Extended"
+                  AutomationProperties.Name="{x:Static r:Strings.Items}">
+          <ListView.InputBindings>
+            <KeyBinding Key="Delete" Command="local:Commands.RemoveItems" />
+          </ListView.InputBindings>
+          <ListView.ItemContainerStyle>
+            <Style TargetType="ListViewItem" BasedOn="{StaticResource {x:Static GridView.GridViewItemContainerStyleKey}}">
+              <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+              <Setter Property="ToolTip" Value="{Binding Item.Path}" />
+            </Style>
+          </ListView.ItemContainerStyle>
+          <ListView.View>
+            <GridView AllowsColumnReorder="False">
+              <GridViewColumn Header="{x:Static r:Strings.ColumnName}" Width="210">
+                <GridViewColumn.CellTemplate>
+                  <DataTemplate DataType="local:ItemViewModel">
+                    <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                  </DataTemplate>
+                </GridViewColumn.CellTemplate>
+              </GridViewColumn>
+              <GridViewColumn Header="{x:Static r:Strings.ColumnFolder}" Width="230">
+                <GridViewColumn.CellTemplate>
+                  <DataTemplate DataType="local:ItemViewModel">
+                    <TextBlock Text="{Binding Folder}" TextTrimming="CharacterEllipsis" />
+                  </DataTemplate>
+                </GridViewColumn.CellTemplate>
+              </GridViewColumn>
+              <GridViewColumn Header="{x:Static r:Strings.ColumnSize}" Width="90" DisplayMemberBinding="{Binding Size}" />
+              <GridViewColumn Header="{x:Static r:Strings.ColumnStatus}" Width="150">
+                <GridViewColumn.CellTemplate>
+                  <DataTemplate DataType="local:ItemViewModel">
+                    <TextBlock Text="{Binding Status}">
+                      <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                          <Style.Triggers>
+                            <DataTrigger Binding="{Binding NeedsAttention}" Value="True">
+                              <Setter Property="FontWeight" Value="SemiBold" />
+                            </DataTrigger>
+                          </Style.Triggers>
+                        </Style>
+                      </TextBlock.Style>
+                    </TextBlock>
+                  </DataTemplate>
+                </GridViewColumn.CellTemplate>
+              </GridViewColumn>
+            </GridView>
+          </ListView.View>
+        </ListView>
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="360" IsHitTestVisible="False"
+                    Visibility="{Binding IsEmpty, Converter={StaticResource VisibleWhenTrue}}">
+          <TextBlock Text="{x:Static r:Strings.EmptyBasketTitle}" FontSize="18" FontWeight="SemiBold" TextAlignment="Center" />
+          <TextBlock Text="{x:Static r:Strings.EmptyBasketText}" Margin="0,8,0,0" TextWrapping="Wrap" TextAlignment="Center" />
+        </StackPanel>
+      </Grid>
+    </DockPanel>
+  </Grid>
+</Window>

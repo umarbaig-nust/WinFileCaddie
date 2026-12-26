@@ -1,0 +1,37 @@
+name: Bug report
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: checkboxes
+    id: data-loss
+    attributes:
+      label: Data loss
+      options:
+        - label: A file was lost, damaged or overwritten without being asked
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Add ...
+        2. Move to ...
+    validations:
+      required: true
+  - type: input
+    id: drives
+    attributes:
+      label: Where were the files, and where did they go?
+      description: For example "from C to a USB stick" or "to a network folder". Leave out private names.
+  - type: input
+    id: version
+    attributes:
+      label: FileCaddie and Windows version
+      placeholder: FileCaddie 0.1.0 on Windows 11 24H2
+    validations:
+      required: true

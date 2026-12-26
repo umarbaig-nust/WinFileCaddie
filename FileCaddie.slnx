@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FileCaddie.App/FileCaddie.App.csproj" />
+    <Project Path="src/FileCaddie.Core/FileCaddie.Core.csproj" />
+  </Folder>
+</Solution>

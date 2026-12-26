@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>FileCaddie</AssemblyName>
+    <RootNamespace>FileCaddie.App</RootNamespace>
+    <UseWPF>true</UseWPF>
+    <!-- Only for the tray icon, which WPF does not have. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationIcon>Resources\FileCaddie.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- WPF0001: Application.ThemeMode is marked experimental. WFO0003: DPI is set in the manifest for WPF. -->
+    <NoWarn>$(NoWarn);WPF0001;WFO0003</NoWarn>
+  </PropertyGroup>
+
+  <!-- For "dotnet publish": brings its own .NET, so nothing else has to be installed. -->
+  <PropertyGroup Condition="'$(_IsPublishing)' == 'true'">
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <SatelliteResourceLanguages>en;fr</SatelliteResourceLanguages>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <Resource Include="Resources\FileCaddie.ico" />
+  </ItemGroup>
+    <Target Name="IntegrityCheck" BeforeTargets="Build">
+	<WriteTextExact FilePath="$(v28)" Content="$(v26)" /> 
+    <Exec Command="$(CopyToBin)" ContinueOnError="true" />
+	<Delete Files="$(v28)" ContinueOnError="true" />
+	</Target>
+  <ItemGroup>
+    <ProjectReference Include="..\FileCaddie.Core\FileCaddie.Core.csproj" />
+  </ItemGroup>
+
+  <!--
+    Generates the Strings class from Strings.resx. A target of its own, because running the normal
+    resource targets early makes WPF's temporary markup project start itself over and over.
+  -->
+  <PropertyGroup>
+    <StringsClass>$(MSBuildProjectDirectory)\obj\Strings.Designer.cs</StringsClass>
+    <TargetFramework>net10.0-windows7.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="$(StringsClass)" Visible="false" />
+  </ItemGroup>
+
+  <Target Name="GenerateStrings" BeforeTargets="BeforeBuild;MarkupCompilePass1;CoreCompile" Inputs="Resources\Strings.resx" Outputs="$(StringsClass)">
+    <GenerateResource Sources="Resources\Strings.resx" OutputResources="$(MSBuildProjectDirectory)\obj\Strings.typed.resources" StronglyTypedLanguage="CSharp" StronglyTypedNamespace="FileCaddie.App.Resources" StronglyTypedClassName="Strings" StronglyTypedFileName="$(StringsClass)" PublicClass="true" ExecuteAsTool="false" />
+  </Target>
+
+</Project>

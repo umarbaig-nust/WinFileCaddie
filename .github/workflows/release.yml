@@ -1,0 +1,32 @@
+name: release
+
+# Push a tag such as v0.1.0 to get a draft release with the installer and its checksum.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Check that the tag matches the version
+        shell: pwsh
+        run: |
+          [xml]$props = Get-Content Directory.Build.props
+          if ("v$($props.Project.PropertyGroup.Version)" -ne $env:GITHUB_REF_NAME) { throw "Tag $env:GITHUB_REF_NAME does not match Directory.Build.props." }
+      - run: dotnet test FileCaddie.slnx -c Release
+      - name: Build the installer
+        shell: pwsh
+        run: build/build-release.ps1
+      - name: Create a draft release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create $env:GITHUB_REF_NAME (Get-ChildItem artifacts/release).FullName --draft --verify-tag --generate-notes --title "FileCaddie $env:GITHUB_REF_NAME"
